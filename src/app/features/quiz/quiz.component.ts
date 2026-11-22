@@ -1,4 +1,5 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { IaService } from '../../core/services/ia.service';
@@ -6,6 +7,7 @@ import { ConfiguracoesQuizService } from '../../core/services/configuracoes-quiz
 import { Questao, ResultadoQuiz } from '../../core/models/quiz.model';
 import { CarregandoComponent } from '../carregando/carregando.component';
 import { MarkdownPipe } from '../../shared/pipes/markdown.pipe';
+import { limparMarkdown } from '../../shared/utils/texto.util';
 
 @Component({
   selector: 'app-quiz',
@@ -18,6 +20,9 @@ export class QuizComponent implements OnInit {
   private iaService = inject(IaService);
   private router = inject(Router);
   private configService = inject(ConfiguracoesQuizService);
+  private destroyRef = inject(DestroyRef);
+
+  readonly limparMarkdown = limparMarkdown;
 
   questoes: Questao[] | null = null;
   erro: string | null = null;
@@ -28,21 +33,24 @@ export class QuizComponent implements OnInit {
 
   ngOnInit() {
     const config = this.configService.obterConfigAtual();
-    if (!config.chaveApi) {
+    if (!config.modoDemo && !config.chaveApi) {
       this.router.navigate(['/']);
       return;
     }
 
-    this.iaService.gerarQuiz().subscribe({
-      next: (questoesGeradas) => {
-        this.questoes = questoesGeradas;
-        this.mostrarAnimacao = true;
-      },
-      error: (err) => {
-        console.error(err);
-        this.erro = 'Ocorreu um erro ao gerar o teste. Verifique sua chave da API e tente novamente.';
-      }
-    });
+    this.iaService
+      .gerarQuiz()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (questoesGeradas) => {
+          this.questoes = questoesGeradas;
+          this.mostrarAnimacao = true;
+        },
+        error: (err) => {
+          console.error(err);
+          this.erro = 'Ocorreu um erro ao gerar o teste. Verifique sua chave da API e tente novamente.';
+        }
+      });
   }
 
   get questaoAtual(): Questao | null {
@@ -57,11 +65,6 @@ export class QuizComponent implements OnInit {
 
   selecionarOpcao(index: number) {
     this.opcaoSelecionada = index;
-  }
-
-  limparMarkdown(texto: string): string {
-    if (!texto) return '';
-    return texto.replace(/```[a-zA-Z]*\n?|\n?```/g, '').replace(/`/g, '').replace(/\\n/g, '\n').trim();
   }
 
   proximaQuestao() {

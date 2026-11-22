@@ -1,4 +1,4 @@
-<main class="container-resultado" *ngIf="resultado">
+<section class="container-resultado" *ngIf="resultado">
   <div class="cartao-vidro resumo-resultado">
     <h2>Seu Resultado</h2>
 
@@ -79,15 +79,11 @@
         <div class="explicacao">
           <strong>Explicação:</strong>
           <div
+            class="explicacao-texto"
             [innerHTML]="q.explicacao | markdown"
-            style="
-              margin-top: 0.5rem;
-              color: var(--text-secondary);
-              line-height: 1.6;
-            "
           ></div>
         </div>
       </div>
     </article>
   </section>
-</main>
+</section>

@@ -24,15 +24,15 @@
   .btn-cancelar {
     margin-top: 2rem;
     background: transparent;
-    border: 1px solid rgba(255,255,255,0.2);
-    color: #fff;
+    border: 1px solid var(--card-border);
+    color: var(--text-primary);
     padding: 0.8rem 1.5rem;
-    border-radius: 8px;
+    border-radius: var(--border-radius-sm);
     cursor: pointer;
     transition: 0.2s;
 
     &:hover {
-      background: rgba(255,255,255,0.05);
+      background: var(--surface-hover);
       border-color: var(--error);
       color: var(--error);
     }

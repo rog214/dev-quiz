@@ -1,0 +1,119 @@
+.custom-select {
+  position: relative;
+  width: 100%;
+}
+
+.select-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.8rem 0.95rem;
+  border-radius: var(--border-radius-sm);
+  border: 1px solid var(--input-border);
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+
+  &:hover:not(:disabled) {
+    border-color: var(--primary-color);
+  }
+
+  &:focus-visible {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px var(--input-ring);
+  }
+
+  &:disabled {
+    background: var(--input-disabled-bg);
+    color: var(--text-secondary);
+    cursor: not-allowed;
+    opacity: 0.8;
+  }
+}
+
+.custom-select.aberto .select-trigger {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px var(--input-ring);
+}
+
+.select-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.select-chevron {
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease;
+}
+
+.custom-select.aberto .select-chevron {
+  transform: rotate(180deg);
+  color: var(--primary-color);
+}
+
+.select-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 60;
+  list-style: none;
+  padding: 5px;
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  border-radius: calc(var(--border-radius-sm) + 2px);
+  box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.22), 0 4px 10px -4px rgba(0, 0, 0, 0.08);
+  max-height: 240px;
+  overflow-y: auto;
+  animation: dropdownEnter 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.62rem 0.8rem;
+  border-radius: 7px;
+  font-size: 0.93rem;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    background: var(--option-hover-bg);
+  }
+
+  &.selecionado {
+    background: var(--option-selected-bg);
+    color: var(--primary-color);
+    font-weight: 600;
+  }
+}
+
+.check-icon {
+  color: var(--primary-color);
+  flex-shrink: 0;
+}
+
+@keyframes dropdownEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

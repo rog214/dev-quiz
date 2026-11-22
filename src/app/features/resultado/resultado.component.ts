@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { ResultadoQuiz } from '../../core/models/quiz.model';
 import { MarkdownPipe } from '../../shared/pipes/markdown.pipe';
+import { limparMarkdown } from '../../shared/utils/texto.util';
 
 @Component({
   selector: 'app-resultado',
@@ -14,6 +15,7 @@ import { MarkdownPipe } from '../../shared/pipes/markdown.pipe';
 export class ResultadoComponent implements OnInit {
   private router = inject(Router);
 
+  readonly limparMarkdown = limparMarkdown;
   resultado: ResultadoQuiz | null = null;
 
   ngOnInit() {
@@ -23,11 +25,6 @@ export class ResultadoComponent implements OnInit {
     if (!this.resultado) {
       this.router.navigate(['/']);
     }
-  }
-
-  limparMarkdown(texto: string): string {
-    if (!texto) return '';
-    return texto.replace(/```[a-zA-Z]*\n?|\n?```/g, '').replace(/`/g, '').replace(/\\n/g, '\n').trim();
   }
 
   get percentualAcertos(): number {

@@ -1,12 +1,15 @@
 import { Dificuldade } from "../enums/dificuldade.enum";
 import { Linguagem } from "../enums/linguagem.enum";
 
+export type ProvedorIa = 'gemini' | 'openai' | 'claude';
+
 export interface ConfiguracoesQuiz {
   chaveApi: string;
-  provedor: 'gemini' | 'openai';
+  provedor: ProvedorIa;
   linguagem: Linguagem;
   dificuldade: Dificuldade;
   quantidadeQuestoes: number;
+  modoDemo: boolean;
 }
 
 export interface Questao {

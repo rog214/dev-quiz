@@ -1,4 +1,4 @@
-<main class="container-quiz">
+<section class="container-quiz">
   <app-carregando *ngIf="!questoes && !erro"></app-carregando>
 
   <div class="cartao-erro cartao-vidro" *ngIf="erro">
@@ -58,17 +58,19 @@
         </button>
       </div>
 
-      <button
-        class="btn-primario"
-        [disabled]="opcaoSelecionada === null"
-        (click)="proximaQuestao()"
-      >
-        {{
-          questaoAtualIndex === questoes.length - 1
-            ? "Finalizar"
-            : "Próxima Questão"
-        }}
-      </button>
+      <div class="acoes-quiz">
+        <button
+          class="btn-primario"
+          [disabled]="opcaoSelecionada === null"
+          (click)="proximaQuestao()"
+        >
+          {{
+            questaoAtualIndex === questoes.length - 1
+              ? "Finalizar"
+              : "Próxima Questão"
+          }}
+        </button>
+      </div>
     </section>
   </div>
-</main>
+</section>

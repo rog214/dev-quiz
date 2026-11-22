@@ -1,0 +1,60 @@
+<div class="custom-select" [class.aberto]="aberto()" [class.desabilitado]="desabilitado()">
+  <button
+    type="button"
+    class="select-trigger"
+    [id]="id"
+    [disabled]="desabilitado()"
+    [attr.aria-expanded]="aberto()"
+    aria-haspopup="listbox"
+    (click)="alternar()"
+    (keydown)="onKeyDown($event)"
+  >
+    <span class="select-value">{{ labelSelecionada }}</span>
+    <svg
+      class="select-chevron"
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m6 9 6 6 6-6"></path>
+    </svg>
+  </button>
+
+  @if (aberto()) {
+    <ul class="select-dropdown" role="listbox">
+      @for (opcao of options; track opcao.value) {
+        <li
+          role="option"
+          class="select-option"
+          [class.selecionado]="estaSelecionado(opcao)"
+          [attr.aria-selected]="estaSelecionado(opcao)"
+          (click)="selecionar(opcao)"
+        >
+          <span>{{ opcao.label }}</span>
+          @if (estaSelecionado(opcao)) {
+            <svg
+              class="check-icon"
+              viewBox="0 0 24 24"
+              width="15"
+              height="15"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20 6 9 17l-5-5"></path>
+            </svg>
+          }
+        </li>
+      }
+    </ul>
+  }
+</div>

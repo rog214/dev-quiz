@@ -10,9 +10,10 @@ export class ConfiguracoesQuizService {
   private configSignal = signal<ConfiguracoesQuiz>({
     chaveApi: '',
     provedor: 'gemini',
-    linguagem: Linguagem.JavaScript,
+    linguagem: Linguagem.TypeScript,
     dificuldade: Dificuldade.Iniciante,
-    quantidadeQuestoes: 5
+    quantidadeQuestoes: 5,
+    modoDemo: false
   });
 
   get config() {
