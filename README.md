@@ -1,20 +1,29 @@
-# DevQuiz 🧠💻
+# DevQuiz
 
-O DevQuiz é uma aplicação web interativa voltada para testar conhecimentos em programação. O propósito central deste projeto foi servir como laboratório de estudos para colocar em prática conceitos importantes do desenvolvimento front-end moderno.
+![Angular](https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
+![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=for-the-badge&logo=openai&logoColor=white)
+![Claude](https://img.shields.io/badge/Claude-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
 
-## 🎯 Objetivo do Projeto
+O DevQuiz é uma aplicação web interativa para testar conhecimentos em programação, gerando quizzes técnicos dinamicamente via IA Generativa (Gemini, GPT e Claude), com Modo Demo imediato e revisão comentada.
 
-Este projeto foi construído puramente para fins educacionais. O foco principal não foi apenas criar um sistema de quiz, mas sim solidificar o aprendizado em:
+## Demonstração ao Vivo
 
-* **Consumo de APIs Externas:** Como se comunicar com serviços de terceiros (como a IA responsável por gerar as perguntas dinamicamente) e gerenciar estados assíncronos.
-* **Arquitetura Front-end:** Praticar a componentização da interface e gerenciamento de serviços e rotas.
-* **Boas Práticas de UI/UX:** Criação de layouts responsivos, código semântico e adoção de práticas visuais que facilitem a leitura.
+**[Acessar DevQuiz](https://dev-quiz-six.vercel.app/)**
 
-## 🚀 Tecnologias e Ferramentas
+## Objetivo do Projeto
 
-* Angular (ou framework/biblioteca de sua escolha)
-* HTML5 & SCSS (Design e layouts responsivos)
-* TypeScript / JavaScript
-* Integração com API de Inteligência Artificial para listagem dinâmica de conteúdos.
+Este projeto foi construído com foco em consolidar práticas modernas de front-end e integração com LLMs:
 
-Para testar, basta acessar o site [https://dev-quiz-six.vercel.app] ou baixar o repositório e rodar localmente.
+- **Consumo de APIs de IA Generativa:** integração direta com APIs de Gemini, OpenAI (GPT) e Anthropic (Claude) com saída estruturada em JSON e gerenciamento de estados assíncronos.
+- **Arquitetura Front-end:** componentização com Angular Standalone Components, serviços desacoplados e Modo Demo sem necessidade de chave de API.
+- **UI/UX:** tema claro e escuro, layout responsivo e revisão comentada questão a questão.
+
+## Tecnologias e Ferramentas
+
+- Angular
+- TypeScript
+- HTML5 e CSS3
+- Integração com APIs de IA Generativa (Gemini, GPT e Claude)
