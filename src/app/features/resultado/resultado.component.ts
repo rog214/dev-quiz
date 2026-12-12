@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { ResultadoQuiz } from '../../core/models/quiz.model';
@@ -6,6 +6,7 @@ import { MarkdownPipe } from '../../shared/pipes/markdown.pipe';
 import { limparMarkdown } from '../../shared/utils/texto.util';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-resultado',
   standalone: true,
   imports: [CommonModule, MarkdownPipe],

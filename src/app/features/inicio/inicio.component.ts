@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   FormBuilder,
@@ -17,6 +17,7 @@ import {
 } from '../../shared/components/custom-select/custom-select.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-inicio',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, CustomSelectComponent],

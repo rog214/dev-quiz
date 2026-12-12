@@ -1,4 +1,4 @@
-import { Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
@@ -10,6 +10,7 @@ import { MarkdownPipe } from '../../shared/pipes/markdown.pipe';
 import { limparMarkdown } from '../../shared/utils/texto.util';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-quiz',
   standalone: true,
   imports: [CommonModule, CarregandoComponent, MarkdownPipe],

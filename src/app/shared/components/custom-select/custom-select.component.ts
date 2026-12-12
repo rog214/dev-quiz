@@ -6,6 +6,7 @@ import {
   forwardRef,
   inject,
   signal,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
@@ -16,6 +17,7 @@ export interface SelectOption {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-select',
   standalone: true,
   imports: [CommonModule],
